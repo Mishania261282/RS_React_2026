@@ -1,0 +1,61 @@
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.unitsGroup {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.unitButton {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.activeUnit {
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #0f172a;
+  border-color: #0f172a;
+}
+
+.unitsGroup {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
