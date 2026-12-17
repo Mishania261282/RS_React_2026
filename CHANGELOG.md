@@ -12,3 +12,16 @@
 ### Completed
 
 - Set up local environment (Node.js v26, pnpm) and verified dev server on `functional-components_mishania261282` branch.
+
+## 2026-12-17 — Core Features, Error Boundary & Unit Tests
+
+### Architectural Decisions
+
+- **Custom Hooks (`useLocalStorage`, `useWeatherDashboard`)**: Extracted persistence logic and data-fetching side effects (with `AbortController` cleanup) out of `App` into reusable hooks to keep components clean and maintainable.
+- **Error Handling**: Wrapped `WeatherCard` and a simulated crash trigger inside a class-based `ErrorBoundary` component so rendering errors display a fallback UI with recovery without crashing the entire dashboard.
+- **Testing**: Added unit tests for `locationsReducer` and `SearchBar` using Vitest and React Testing Library.
+
+### Completed
+
+- Implemented `SearchBar`, `WeatherCard`, `SavedLocations`, and `ErrorBoundary` with CSS Modules.
+- Added unit test suite and verified lint/build checks.
