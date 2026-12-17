@@ -1,4 +1,4 @@
-type Units = "metric" | "imperial";
+type Units = 'metric' | 'imperial';
 
 interface GeoLocation {
   id: number;
