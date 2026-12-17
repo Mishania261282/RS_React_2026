@@ -1,0 +1,52 @@
+.container {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #0f172a;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.crashButton {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  color: #991b1b;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.status {
+  padding: 1rem;
+  margin: 1rem 0;
+  color: #475569;
+  background-color: #f8fafc;
+  border-radius: 8px;
+}
+
+.errorBanner {
+  padding: 1rem;
+  margin: 1rem 0;
+  color: #991b1b;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
