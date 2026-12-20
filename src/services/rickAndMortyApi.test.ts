@@ -1,10 +1,10 @@
 import { fetchCharacterById, fetchCharacters } from './rickAndMortyApi';
 
-describe('rickAndMortyApi', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
+describe('fetchCharacters', () => {
   it('fetches paginated characters with search query', async () => {
     const mockData = {
       info: { count: 1, pages: 1, next: null, prev: null },
@@ -17,7 +17,8 @@ describe('rickAndMortyApi', () => {
     } as Response);
 
     const result = await fetchCharacters(2, 'Rick');
-    expect(fetchSpy).toHaveBeenCalledWith('https://rickandmortyapi.com', { signal: undefined });
+    const expectedUrl = 'https://rickandmortyapi.com/api/character?page=2&name=Rick';
+    expect(fetchSpy).toHaveBeenCalledWith(expectedUrl, { signal: undefined });
     expect(result.results[0].name).toBe('Rick Sanchez');
   });
 
@@ -31,7 +32,9 @@ describe('rickAndMortyApi', () => {
     expect(result.results).toEqual([]);
     expect(result.info.pages).toBe(0);
   });
+});
 
+describe('fetchCharacterById', () => {
   it('fetches single character by id and throws on 404', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({
       ok: true,
