@@ -22,3 +22,12 @@
 
 - **Choice:** Playwright specs in `e2e/mini-shop.spec.ts` run against `pnpm build && pnpm preview` with FakeStore API stubbed via `page.route`.
 - **Why:** Covers adding to cart, quantity changes, persistence across navigation/reload, and theme switching deterministically without depending on external API availability.
+
+## 2026-12-25 — Core shop implementation and cart unit tests
+
+- Added `ThemeContext` (`src/context/ThemeContext.tsx`) with `useTheme` guard, `data-theme` attribute updates in `useEffect`, memoized context value, and `localStorage` persistence, paired with `ThemeToggle` (`src/components/ThemeToggle.tsx`) and CSS theme variables (`src/index.css`).
+- Kept cart state as a plain `items: CartItem[]` array (`src/types/shop.ts`, `src/store/cartSlice.ts`) instead of a keyed dictionary to keep reducer updates and code review straightforward.
+- Persisted `items` directly to `localStorage` via `src/utils/cartStorage.ts` (with `try/catch` and `Array.isArray` check) triggered by `store.subscribe` in `src/store/index.ts`.
+- Added FakeStore API fetching in `src/api/productsApi.ts` and async status tracking (`'not-loaded' | 'loading' | 'succeeded' | 'failed'`) in `src/store/productsSlice.ts`.
+- Wired `ThemeProvider`, Redux `Provider`, and `BrowserRouter` in `src/main.tsx`, with routes and pages (`src/App.tsx`, `Layout`, `Header`, `CatalogPage`, `ProductCard`, and `CartPage`).
+- Added unit tests for cart reducer actions and selectors (`selectCartCount`, `selectCartTotal`) in `src/store/cartSlice.test.ts` and updated the starter test in `src/App.test.tsx`.
