@@ -31,3 +31,9 @@
 - Added FakeStore API fetching in `src/api/productsApi.ts` and async status tracking (`'not-loaded' | 'loading' | 'succeeded' | 'failed'`) in `src/store/productsSlice.ts`.
 - Wired `ThemeProvider`, Redux `Provider`, and `BrowserRouter` in `src/main.tsx`, with routes and pages (`src/App.tsx`, `Layout`, `Header`, `CatalogPage`, `ProductCard`, and `CartPage`).
 - Added unit tests for cart reducer actions and selectors (`selectCartCount`, `selectCartTotal`) in `src/store/cartSlice.test.ts` and updated the starter test in `src/App.test.tsx`.
+
+## 2026-12-26 — Tests and Playwright E2E setup
+
+- Added unit and component tests for `ThemeContext`, `productsSlice`, `CatalogPage`, and `CartPage` (Vitest + React Testing Library).
+- Added Playwright E2E tests in `e2e/mini-shop.spec.ts` stubbing `https://fakestoreapi.com` via `page.route` to cover adding to cart, quantity updates, reload persistence, and theme toggling.
+- Removed the starter `e2e/example.spec.ts` file and configured Playwright Chromium project to use `channel: 'chrome'` in `playwright.config.ts` so local runs use installed Google Chrome.
