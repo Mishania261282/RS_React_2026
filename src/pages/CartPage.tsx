@@ -16,7 +16,8 @@ function CartItemRow({ item }: { item: CartItem }) {
 
   return (
     <li className="cart-item">
-      <div>
+      <div className="cart-info">
+        <img className="cart-image" src={product.image} alt={product.title} />
         <h2>{product.title}</h2>
         <p>${product.price.toFixed(2)}</p>
       </div>
