@@ -37,3 +37,21 @@
 - Added unit and component tests for `ThemeContext`, `productsSlice`, `CatalogPage`, and `CartPage` (Vitest + React Testing Library).
 - Added Playwright E2E tests in `e2e/mini-shop.spec.ts` stubbing `https://fakestoreapi.com` via `page.route` to cover adding to cart, quantity updates, reload persistence, and theme toggling.
 - Removed the starter `e2e/example.spec.ts` file and configured Playwright Chromium project to use `channel: 'chrome'` in `playwright.config.ts` so local runs use installed Google Chrome.
+
+## 2026-12-28 — Router and unit-test strategy decisions
+
+### Decision 5: Router
+
+- **Did:** Kept React Router for navigation between Catalog and Cart pages (`BrowserRouter` in `src/main.tsx`, `Routes` in `src/App.tsx`, `Link` in `src/components/Header.tsx`, `MemoryRouter` in tests).
+- **Options considered:** React Router, TanStack Router, or no router — weighed against what «persists across navigation» in `docs/TASK.md` requires, setup cost, and the library paths pairing with Task 4; reading: `docs/router.md`.
+- **Decision & justification:** React Router — «он уже подключён и закрывает переходы между страницами без лишней настройки».
+- **Concepts explained:** client-side routing with `BrowserRouter` vs `MemoryRouter` in tests; why cart state surviving navigation comes from the store persisting above the router, not from the router itself.
+- **TODO:** None.
+
+### Decision 6: Unit-test strategy
+
+- **Did:** Use a fresh `configureStore` per test for actions/selectors (`src/store/cartSlice.test.ts`, `src/store/productsSlice.test.ts`) and for component tests (`src/App.test.tsx`, along with the existing `mountCatalog`/`mountCart` helpers); components, theme context, and API mocks stay in React Testing Library / Vitest (`vi.stubGlobal('fetch', …)`).
+- **Options considered:** testing reducers/selectors directly on hand-built state objects vs dispatching into a fresh `configureStore`, and component-level testing via RTL — weighed on behavior vs implementation detail, store isolation between tests, and how to mock the product API; reading: `docs/README.md` → Vitest / React Testing Library.
+- **Decision & justification:** «Экшены и селекторы проверяю напрямую на отдельном сторе для каждого теста, а компоненты, тему и моки API — через React Testing Library».
+- **Concepts explained:** a fresh store per test prevents state leaking between tests; `preloadedState` sets up deterministic fixture state without relying on `localStorage`; dispatching actions and reading `selectCartCount` / `selectCartTotal` from `store.getState()` exercises selectors through the real store shape.
+- **TODO:** None.
