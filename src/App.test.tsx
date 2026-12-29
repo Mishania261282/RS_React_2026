@@ -1,11 +1,23 @@
 import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it } from 'vitest';
 import { App } from './App';
+import { ThemeProvider } from './context/ThemeContext';
+import { store } from './store';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+  it('renders the catalog page', () => {
+    render(
+      <ThemeProvider>
+        <Provider store={store}>
+          <MemoryRouter>
+            <App />
+          </MemoryRouter>
+        </Provider>
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
   });
 });
